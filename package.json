@@ -1,0 +1,293 @@
+{
+  "name": "zovo-flyway-liquibase-auditor",
+  "displayName": "Flyway & Liquibase Auditor",
+  "description": "Inspect flyway.conf, flyway.toml, liquibase.properties and db.changelog XML/YAML files offline in VS Code: credentials, cleanDisabled, TLS and rollbacks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-flyway-liquibase-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-flyway-liquibase-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-flyway-liquibase-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "flyway",
+    "liquibase",
+    "sql",
+    "postgres",
+    "migrations",
+    "database",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-flywayliquibase.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-flywayliquibase.viewer",
+        "displayName": "Flyway & Liquibase Auditor",
+        "selector": [
+          { "filenamePattern": "flyway.conf" },
+          { "filenamePattern": "flyway.toml" },
+          { "filenamePattern": "liquibase.properties" },
+          { "filenamePattern": "liquibase.yaml" },
+          { "filenamePattern": "liquibase.yml" },
+          { "filenamePattern": "db.changelog-master.xml" },
+          { "filenamePattern": "db.changelog.xml" },
+          { "filenamePattern": "db.changelog-master.yaml" },
+          { "filenamePattern": "db.changelog-master.yml" },
+          { "filenamePattern": "db.changelog.yaml" },
+          { "filenamePattern": "db.changelog.yml" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoFlywayLiquibase.openWith",
+        "title": "Open in Flyway & Liquibase Auditor",
+        "category": "Flyway & Liquibase Auditor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoFlywayLiquibase.openSample",
+        "title": "Open the Sample Flyway Config",
+        "category": "Flyway & Liquibase Auditor"
+      },
+      {
+        "command": "zovoFlywayLiquibase.openWalkthrough",
+        "title": "Get Started",
+        "category": "Flyway & Liquibase Auditor"
+      },
+      {
+        "command": "zovoFlywayLiquibase.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Flyway & Liquibase Auditor"
+      },
+      {
+        "command": "zovoFlywayLiquibase.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Flyway & Liquibase Auditor"
+      },
+      {
+        "command": "zovoFlywayLiquibase.auditFlywayLiquibaseConfig",
+        "title": "Audit Flyway and Liquibase config (Pro, 1 free try)",
+        "category": "Flyway & Liquibase Auditor"
+      },
+      {
+        "command": "zovoFlywayLiquibase.diffFlywayLiquibaseConfig",
+        "title": "Compare two DB migration configs (Pro, 1 free try)",
+        "category": "Flyway & Liquibase Auditor"
+      },
+      {
+        "command": "zovoFlywayLiquibase.exportFlywayLiquibaseInventory",
+        "title": "Export DB migration inventory (Pro, 1 free try)",
+        "category": "Flyway & Liquibase Auditor"
+      },
+      {
+        "command": "zovoFlywayLiquibase.zovoPro.auditFlywayLiquibaseConfig",
+        "title": "Zovo Pro: Audit Flyway and Liquibase config"
+      },
+      {
+        "command": "zovoFlywayLiquibase.zovoPro.diffFlywayLiquibaseConfig",
+        "title": "Zovo Pro: Compare two DB migration configs"
+      },
+      {
+        "command": "zovoFlywayLiquibase.zovoPro.exportFlywayLiquibaseInventory",
+        "title": "Zovo Pro: Export DB migration inventory"
+      },
+      {
+        "command": "zovoFlywayLiquibase.zovoTitle.auditFlywayLiquibaseConfig",
+        "title": "Zovo Pro: Audit Flyway and Liquibase config"
+      },
+      {
+        "command": "zovoFlywayLiquibase.zovoTitle.diffFlywayLiquibaseConfig",
+        "title": "Zovo Pro: Compare two DB migration configs"
+      },
+      {
+        "command": "zovoFlywayLiquibase.zovoTitle.exportFlywayLiquibaseInventory",
+        "title": "Zovo Pro: Export DB migration inventory"
+      },
+      {
+        "command": "zovoFlywayLiquibase.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlywayLiquibase.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlywayLiquibase.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlywayLiquibase.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlywayLiquibase.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlywayLiquibase.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFlywayLiquibase.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoFlywayLiquibase.zovoTitle.auditFlywayLiquibaseConfig",
+          "when": "activeCustomEditorId == 'zovo-flywayliquibase.viewer' && config.zovoFlywayLiquibase.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoFlywayLiquibase.zovoTitle.diffFlywayLiquibaseConfig",
+          "when": "activeCustomEditorId == 'zovo-flywayliquibase.viewer' && config.zovoFlywayLiquibase.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoFlywayLiquibase.zovoTitle.exportFlywayLiquibaseInventory",
+          "when": "activeCustomEditorId == 'zovo-flywayliquibase.viewer' && config.zovoFlywayLiquibase.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoFlywayLiquibase.openWith",
+          "when": "resourceFilename =~ /^(flyway\\.(conf|toml)|liquibase\\.(properties|ya?ml)|db\\.changelog(-master)?\\.(xml|ya?ml))$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoFlywayLiquibase.zovoPro.auditFlywayLiquibaseConfig",
+          "when": "resourceFilename =~ /^(flyway\\.(conf|toml)|liquibase\\.(properties|ya?ml)|db\\.changelog(-master)?\\.(xml|ya?ml))$/i && !explorerResourceIsFolder && config.zovoFlywayLiquibase.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoFlywayLiquibase.zovoPro.diffFlywayLiquibaseConfig",
+          "when": "resourceFilename =~ /^(flyway\\.(conf|toml)|liquibase\\.(properties|ya?ml)|db\\.changelog(-master)?\\.(xml|ya?ml))$/i && !explorerResourceIsFolder && config.zovoFlywayLiquibase.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoFlywayLiquibase.zovoPro.exportFlywayLiquibaseInventory",
+          "when": "resourceFilename =~ /^(flyway\\.(conf|toml)|liquibase\\.(properties|ya?ml)|db\\.changelog(-master)?\\.(xml|ya?ml))$/i && !explorerResourceIsFolder && config.zovoFlywayLiquibase.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoFlywayLiquibase.auditFlywayLiquibaseConfig", "when": "config.zovoFlywayLiquibase.showProTools" },
+        { "command": "zovoFlywayLiquibase.diffFlywayLiquibaseConfig", "when": "config.zovoFlywayLiquibase.showProTools" },
+        { "command": "zovoFlywayLiquibase.exportFlywayLiquibaseInventory", "when": "config.zovoFlywayLiquibase.showProTools" },
+        { "command": "zovoFlywayLiquibase.zovoPro.auditFlywayLiquibaseConfig", "when": "false" },
+        { "command": "zovoFlywayLiquibase.zovoPro.diffFlywayLiquibaseConfig", "when": "false" },
+        { "command": "zovoFlywayLiquibase.zovoPro.exportFlywayLiquibaseInventory", "when": "false" },
+        { "command": "zovoFlywayLiquibase.zovoTitle.auditFlywayLiquibaseConfig", "when": "false" },
+        { "command": "zovoFlywayLiquibase.zovoTitle.diffFlywayLiquibaseConfig", "when": "false" },
+        { "command": "zovoFlywayLiquibase.zovoTitle.exportFlywayLiquibaseInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Flyway & Liquibase Auditor",
+      "properties": {
+        "zovoFlywayLiquibase.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Flyway and Liquibase config and changelog files up to this size open in Flyway & Liquibase Auditor."
+        },
+        "zovoFlywayLiquibase.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed settings, changesets, includes and findings shown on one page."
+        },
+        "zovoFlywayLiquibase.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoFlywayLiquibase.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 database migration files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoFlywayLiquibase.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.flywayliquibase.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoFlywayLiquibase.start",
+        "title": "Get started with Flyway & Liquibase Auditor",
+        "description": "Inspect flyway.conf, flyway.toml, liquibase.properties and db.changelog XML/YAML files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a DB migration config",
+            "description": "Click any flyway.conf, flyway.toml, liquibase.properties or db.changelog XML/YAML file in the Explorer, or run Open in Flyway & Liquibase Auditor.\n[Open the sample Flyway config](command:zovoFlywayLiquibase.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A flyway.conf file open in the viewer showing connection settings, cleanDisabled guard, TLS checks and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoFlywayLiquibase.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

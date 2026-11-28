@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog">
+  <include file="changelogs/001-init.xml" />
+  <changeSet id="2026-drop-legacy" author="ops" runAlways="true">
+    <dropTable tableName="legacy_sessions" />
+  </changeSet>
+  <changeSet id="2026-add-audit" author="platform">
+    <createTable tableName="audit_events">
+      <column name="id" type="bigint" />
+    </createTable>
+    <rollback>
+      <dropTable tableName="audit_events" />
+    </rollback>
+  </changeSet>
+</databaseChangeLog>
